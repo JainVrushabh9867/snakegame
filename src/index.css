@@ -1,0 +1,94 @@
+.game-board {
+  display: inline-block;
+  border: 3px solid #222;
+  border-radius: 24px;
+  margin: 32px auto;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.22), 0 2px 8px rgba(67,233,123,0.10);
+  background: repeating-linear-gradient(
+    135deg,
+    #f8f8fa,
+    #f8f8fa 18px,
+    #f0f0f4 18px,
+    #f0f0f4 36px
+  );
+  padding: 18px;
+  transition: box-shadow 0.3s;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e0e0e0;
+  box-sizing: border-box;
+  transition: background 0.25s, box-shadow 0.25s;
+  background: transparent;
+}
+
+.cell:hover {
+  box-shadow: 0 0 8px #b2f7ef44;
+}
+
+.snake {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px 0 rgba(67,233,123,0.22);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.snake-head {
+  background: radial-gradient(circle at 60% 40%, #38f9d7 60%, #43e97b 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px 6px #38f9d7cc,
+    0 2px 12px 0 rgba(67,233,123,0.25);
+  z-index: 2;
+  animation: snake-head-glow 1s infinite alternate;
+  position: relative;
+}
+.snake-head::before,
+.snake-head::after {
+  content: '';
+  position: absolute;
+  top: 35%;
+  width: 6px;
+  height: 6px;
+  background: #222;
+  border-radius: 50%;
+  box-shadow: 0 0 2px #fff8;
+}
+
+.snake-head::before {
+  left: 9px;
+}
+
+.snake-head::after {
+  right: 9px;
+}
+
+@keyframes snake-head-glow {
+  to {
+    box-shadow:
+      0 0 36px 12px #38f9d7aa,
+      0 2px 12px 0 rgba(67,233,123,0.25);
+    filter: brightness(1.15);
+  }
+}
+
+.food {
+  background: radial-gradient(circle at 60% 40%, #ff5f6d 0%, #ffc371 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 16px 0 rgba(255,95,109,0.25);
+  animation: food-pulse 0.8s infinite alternate;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+@keyframes food-pulse {
+  to {
+    transform: scale(1.18);
+    filter: brightness(1.25);
+  }
+}
